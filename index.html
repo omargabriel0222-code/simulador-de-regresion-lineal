@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de regresión lineal | Satisfacción UTP</title>
+<script src="js/chart.umd.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Simulador de regresión lineal</h1>
+  <p>Análisis de satisfacción con la carrera y el entorno educativo · Universidad Tecnológica de Panamá · Eje 5</p>
+  <p style="margin-top:10px"><span class="pill">Base depurada: 200 respuestas</span></p>
+</header>
+
+<section class="card">
+  <h2>¿Qué encontramos en la encuesta?</h2>
+  <div class="grid">
+    <div class="kpi"><b>Índice global de satisfacción</b><strong>3.40 / 5</strong><div class="small">Nivel moderado en la muestra</div></div>
+    <div class="kpi"><b>Mejor valorado · Q7</b><strong>3.73 / 5</strong><div class="small">Alineación con metas de vida</div></div>
+    <div class="kpi"><b>Menor promedio · Q15</b><strong>2.94 / 5</strong><div class="small">Apoyo académico</div></div>
+    <div class="kpi"><b>Respuestas analizadas</b><strong>200</strong><div class="small">Base depurada del proyecto</div></div>
+  </div>
+  <p class="note">Estos indicadores describen las respuestas incluidas en la base. La muestra está concentrada en FISC (61.0%), hombres (73.5%), estudiantes de 17 a 25 años (83.5%) y modalidad presencial (85.5%); por ello, los resultados no deben generalizarse automáticamente a todo el campus.</p>
+</section>
+
+<section class="card">
+  <h2>Selecciona y genera un escenario</h2>
+  <div class="controls">
+    <div><label for="model">Modelo de regresión</label>
+      <select id="model">
+        <option value="0">Modelo 1 · D1 → D2</option>
+        <option value="1">Modelo 2 · D3 → D4</option>
+      </select>
+    </div>
+    <div><label for="n">Cantidad de puntos simulados (n ≥ 3)</label><input id="n" type="number" min="3" max="500" value="10"></div>
+    <div><label for="xval">Valor de X para estimar Y (escala 1 a 5)</label><input id="xval" type="number" min="1" max="5" step="0.1" value="2"></div>
+    <div><button id="generate">Generar escenario</button></div>
+  </div>
+  <p class="note">X se usa para calcular la estimación puntual ŷ. Los puntos de la nube se generan con valores de X aleatorios entre 1 y 5, y con un error aleatorio normal cuya desviación estándar es el error estándar del modelo.</p>
+</section>
+
+<section class="card">
+  <h2>Resultados del modelo seleccionado</h2>
+  <div class="metrics" id="metrics"></div>
+  <p class="result" id="estimate" aria-live="polite"></p>
+  <p id="interpretation" class="small"></p>
+</section>
+
+<section class="card">
+  <h2>Gráfico del escenario simulado</h2>
+  <canvas id="chart"></canvas>
+  <p class="note">Los puntos azules son datos simulados para fines didácticos; la línea roja representa la ecuación de regresión calculada a partir de las respuestas de la encuesta. Los puntos simulados no son nuevas encuestas.</p>
+</section>
+
+<section class="card">
+  <h2>¿Cómo interpretar los escenarios?</h2>
+  <div class="grid">
+    <div><h3>Escenario 1 · Muestra pequeña</h3><p class="small">Modelo 1, n = 10, X = 2. Se observan 10 puntos simulados. La estimación de D2 para X = 2 es aproximadamente 2.593.</p></div>
+    <div><h3>Escenario 2 · Muestra grande</h3><p class="small">Modelo 1, n = 100, X = 4. Aparecen más puntos en la nube. La estimación de D2 para X = 4 es aproximadamente 3.611.</p></div>
+    <div><h3>Escenario 3 · Segundo modelo</h3><p class="small">Modelo 2, n = 50, X = 4. Se visualiza la relación D3 → D4. La estimación de D4 para X = 4 es aproximadamente 3.690.</p></div>
+  </div>
+  <p class="note"><b>Importante:</b> cambiar n modifica la cantidad de puntos simulados, no la ecuación ni el número de respuestas reales. La banda aproximada ŷ ± 2EE que aparece en el resultado no es un intervalo de predicción formal.</p>
+</section>
+
+<section class="card">
+  <h2>Dimensiones de la encuesta utilizadas</h2>
+  <div class="grid">
+    <div class="kpi"><b>D1 · Proyecto de vida y empleabilidad</b><strong>3.45 / 5</strong></div>
+    <div class="kpi"><b>D2 · Calidad académica</b><strong>3.33 / 5</strong></div>
+    <div class="kpi"><b>D3 · Infraestructura y servicios</b><strong>3.42 / 5</strong></div>
+    <div class="kpi"><b>D4 · Participación y entorno social</b><strong>3.42 / 5</strong></div>
+  </div>
+</section>
+
+<footer>Proyecto académico · Estadística y Probabilidad · UTP</footer>
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>

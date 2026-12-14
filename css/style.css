@@ -1,0 +1,30 @@
+:root{--navy:#17365d;--blue:#2457a7;--light:#eef3fb;--ink:#202938;--muted:#5c6675;--line:#dbe2ec;--white:#fff}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f3f5f8;color:var(--ink);margin:0;padding:22px}
+main{max-width:1120px;margin:auto}
+header{background:linear-gradient(120deg,#17365d,#2b5797);color:white;padding:26px;border-radius:16px;margin-bottom:16px}
+header h1{margin:0 0 8px;font-size:27px}
+header p{margin:0;line-height:1.5;opacity:.95}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #172b4d0a}
+h2{font-size:19px;color:var(--navy);margin:0 0 12px}
+h3{font-size:16px;margin:0 0 8px;color:var(--navy)}
+.small{font-size:13px;color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kpi{background:#f5f8fc;border:1px solid var(--line);padding:14px;border-radius:10px}
+.kpi b{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.kpi strong{font-size:23px;color:var(--navy)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:end}
+label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+select,input,button{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:white}
+button{background:var(--blue);color:white;border:0;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(.94)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.metric{background:var(--light);border-radius:9px;padding:12px}
+.metric b{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.metric span{font-size:19px;font-weight:700;color:var(--navy)}
+.result{background:#f7f9fc;border-left:4px solid var(--blue);padding:12px 14px;border-radius:7px;line-height:1.55}
+canvas{max-height:430px}
+.note{font-size:12px;color:var(--muted);line-height:1.55}
+.pill{display:inline-block;background:#e7eef9;color:#17365d;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+@media(max-width:600px){body{padding:10px}header{padding:20px}header h1{font-size:22px}.card{padding:14px}}
